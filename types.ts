@@ -32,3 +32,20 @@ export interface Certification {
   badge: string;
   icon: LucideIcon;
 }
+export interface Deployment {
+  period: string;
+  client: string;
+  title: string;
+  status: string;
+  problem: string;
+  built: string[];
+  outcome: string[];
+  tech: string[];
+}
+
+export interface ReusableAsset {
+  title: string;
+  icon: LucideIcon;
+  desc: string;
+  tech: string[];
+}

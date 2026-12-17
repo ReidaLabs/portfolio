@@ -1,5 +1,5 @@
-import { Cloud, Database, Code, Brain, BookOpen, Layers, Calculator } from 'lucide-react';
-import { Stat, SkillCategory, Experience, Certification } from './types';
+import { Cloud, Database, Code, Brain, BookOpen, Layers, Calculator, FileText, Server, Gauge, LayoutGrid } from 'lucide-react';
+import { Stat, SkillCategory, Experience, Certification, Deployment, ReusableAsset } from './types';
 
 export const STATS: Stat[] = [
   { id: 'exp', value: '19年', label: '実務経験', description: '経理・エンジニア・PM' },
@@ -17,6 +17,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Terraform', highlight: true },
       { name: 'Docker / Container' },
       { name: 'AWS Bedrock / Lambda' },
+      { name: 'GCP (BigQuery / Vertex AI)', highlight: true },
     ],
   },
   {
@@ -27,6 +28,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'DynamoDB' },
       { name: 'Amazon Redshift' },
       { name: 'PostgreSQL' },
+      { name: 'dbt' },
+      { name: 'Cube (Semantic Layer)' },
     ],
   },
   {
@@ -38,6 +41,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'CoCo (旧 Cortex Code)', highlight: true },
       { name: 'Semantic View 設計', highlight: true },
       { name: 'Dify Implementation', highlight: true },
+      { name: 'Claude Code / AI駆動開発', highlight: true },
+      { name: 'LiteLLM / Amazon Bedrock' },
+      { name: 'セルフホストLLM (Qwen)' },
       { name: 'RAG Architecture' },
       { name: 'Generative AI / LLM' },
     ],
@@ -51,6 +57,97 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Python' },
       { name: 'Tableau' },
     ],
+  },
+];
+
+// Field Deployments (FDE-style case studies)
+export const DEPLOYMENTS: Deployment[] = [
+  {
+    period: '2026.04 - 現在',
+    client: '大手リース会社 デジタル戦略室',
+    title: '自然言語データ活用基盤（Snowflake Cortex）',
+    status: '本番稼働 → 保守移行',
+    problem: '数億レコード規模の社内データを、SQLを書かない利用者でも自然言語で使える状態にしたい。',
+    built: [
+      'セマンティックビューの設計を起点に、Cortex Analyst / Search / Agents と CoWork を組み合わせた構成を自ら設計・構築',
+      '提案・要件定義から PoC、本番までをフルリモートで一気通貫に主導',
+    ],
+    outcome: [
+      '本番稼働を達成し、保守フェーズ（4名体制）へ移行',
+    ],
+    tech: ['Snowflake', 'Cortex Analyst', 'Cortex Search', 'Cortex Agents', 'CoWork', 'Semantic View'],
+  },
+  {
+    period: '2025.12 - 2026.02',
+    client: '大手ゼネコン 経理部門',
+    title: '経理特化型AIエージェント',
+    status: 'プロトタイプ構築',
+    problem: '予実管理や変動要因の分析が担当者の手作業に依存し、経営判断までに時間がかかっていた。',
+    built: [
+      'Snowflake Cortex Agent による自然言語での経理分析を実装',
+      '簿記の実務知識をもとに、会計的な整合性を担保した経理データモデルを設計',
+    ],
+    outcome: [
+      '意思決定支援型AIのプロトタイプを構築し、PL 兼 技術アドバイザーとして推進',
+    ],
+    tech: ['Snowflake', 'Cortex Agent', 'Python', 'SQL'],
+  },
+  {
+    period: '2025.12 - 2026.06',
+    client: '大手ホビーメーカー',
+    title: '全社AI活用基盤（Dify）',
+    status: '全社展開',
+    problem: '機密情報を守りながら、社内ナレッジを全社員が生成AIで活用できる環境が必要だった。',
+    built: [
+      'ロードマップ策定・要件定義から、セキュリティ / ガバナンス設計、社内データ連携（RAG）の実装までを指揮',
+    ],
+    outcome: [
+      'Dify ベースの社内AIチャットボットを全社に展開',
+    ],
+    tech: ['Dify', 'AWS', 'RAG', 'LLM'],
+  },
+  {
+    period: '2026 -',
+    client: '小売チェーン向け（提案・MVP）',
+    title: 'チャットから自然言語で行うPOS分析',
+    status: 'MVP構築・提案',
+    problem: '現場や本部が、普段使うチャットツール（Lark）から直接POSデータを分析できるようにしたい。',
+    built: [
+      'BigQuery 上のPOSデータに Cube をセマンティックレイヤーとして重ね、Lark から自然言語で問い合わせる構成を設計',
+      'スコープをPOS分析に絞った同期構成のMVPを起点に、利用者別のAI利用上限・非同期化・セキュリティ強化・本格分析へと進む段階契約（Phase 1〜5）を設計',
+    ],
+    outcome: [
+      '数百名の同時利用とクラウド非依存を要件とする提案版アーキテクチャを作成',
+    ],
+    tech: ['BigQuery', 'Vertex AI', 'Cube', 'Lark', 'GCP'],
+  },
+];
+
+// Reusable assets built from field work
+export const REUSABLE_ASSETS: ReusableAsset[] = [
+  {
+    title: '提案書の自動生成パイプライン',
+    icon: FileText,
+    desc: 'Claude Code で提案書・見積資料を生成する仕組み。レイアウトJSON → 決定的なPythonレンダラ → デザイントークンの構成で、デザイン上の制約をプロンプトではなくコードで強制し、QAスクリプトで品質を検査する。',
+    tech: ['Claude Code', 'Python', 'SVG'],
+  },
+  {
+    title: '社内LLM推論基盤',
+    icon: Server,
+    desc: '顧客データを扱う前提で、AWS EC2（GPU）上にセルフホストLLM（Qwen）を構築し、Claude Code での利用を想定した推論環境を運用。Bedrock 併用と個人別の利用上限管理、Entra ID による SSO 連携を設計中。',
+    tech: ['AWS EC2', 'Qwen', 'LiteLLM', 'Amazon Bedrock'],
+  },
+  {
+    title: 'Difyフリートの利用量可視化',
+    icon: Gauge,
+    desc: 'GCP 上で運用する複数の Dify インスタンスについて、PostgreSQL を直接参照してモデル別の利用量を横断で集計するツールを自作。',
+    tech: ['Dify', 'GCP', 'PostgreSQL', 'Python'],
+  },
+  {
+    title: 'AI × データ基盤サービスメニュー',
+    icon: LayoutGrid,
+    desc: 'Claude Code と Dify を部門全体に展開。あわせて Snowflake・dbt・AWS / GCP を組み合わせた提案用サービスメニューの標準化を推進。',
+    tech: ['Claude Code', 'Dify', 'Snowflake', 'dbt'],
   },
 ];
 

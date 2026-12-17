@@ -96,7 +96,7 @@ export const Hero: React.FC = () => {
             className="mb-10"
           >
             <span className="px-5 py-2 border border-gold-600/30 rounded-full bg-white/50 text-gold-600 text-xs tracking-[0.2em] uppercase font-medium backdrop-blur-sm shadow-sm">
-              Portfolio 2025
+              Portfolio 2026
             </span>
           </motion.div>
 
@@ -116,7 +116,10 @@ export const Hero: React.FC = () => {
             className="flex flex-col items-center justify-center gap-4"
           >
             <span className="text-xl md:text-2xl font-serif font-medium text-slate-700 tracking-widest">
-              Data Architect <span className="text-gold-600 mx-2">×</span> Finance Specialist
+              Forward Deployed PM <span className="text-gold-600 mx-2">/</span> Engineer
+            </span>
+            <span className="text-sm md:text-base font-serif text-slate-500 tracking-[0.3em]">
+              Data <span className="text-gold-600 mx-1">×</span> Generative AI <span className="text-gold-600 mx-1">×</span> Finance
             </span>
           </motion.h1>
 
@@ -134,23 +137,24 @@ export const Hero: React.FC = () => {
             className="text-base md:text-lg font-serif text-slate-700 max-w-4xl mb-12 leading-loose tracking-wide"
           >
             <p className="mb-6 text-xl md:text-2xl font-semibold text-slate-900">
-              「会計的整合性」と「データ戦略」の融合。
+              顧客の現場に入り、AIを本番まで届ける。
             </p>
             <p className="text-slate-700 mb-4">
-              80億レコード規模のデータ基盤構築力と、数十億円を管理した経理・財務の実務知見。<br className="hidden md:block" />
-              この二つを掛け合わせることで、単なる可視化にとどまらない<br className="hidden md:block" />
-              <span className="text-gold-700 border-b border-gold-500/30 pb-1 font-medium">経営層の意思決定に直結するインテリジェントなデータ活用</span>を実現します。
+              提案・要件定義から設計・実装、PoC、本番稼働、定着までを一気通貫で担います。<br className="hidden md:block" />
+              80億レコード規模のデータ基盤構築力と、経理・財務の実務知見を掛け合わせ、<br className="hidden md:block" />
+              <span className="text-gold-700 border-b border-gold-500/30 pb-1 font-medium">PoCで終わらず、業務で使われ続けるデータ × AI活用</span>を実現します。
             </p>
             <p className="text-slate-500 text-sm mt-6 flex items-center justify-center gap-4">
               <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>30名規模PM経験</span>
-              <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>アジャイル開発</span>
+              <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>提案〜本番を一気通貫</span>
+              <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>Claude Code / AI駆動開発</span>
             </p>
           </motion.div>
         </div>
       </div>
       
       <div className="hidden lg:block absolute left-10 top-1/2 -translate-y-1/2 text-slate-400 text-xs tracking-[0.6em] [writing-mode:vertical-rl] font-serif opacity-60 border-l border-slate-300 pl-6 h-72">
-        経営戦略直結型データアーキテクチャ
+        顧客の現場で価値を実装する
       </div>
       <div className="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 text-slate-400 text-xs tracking-[0.6em] [writing-mode:vertical-rl] font-serif opacity-60 border-r border-slate-300 pr-6 h-72">
         財務会計視点による価値創出
