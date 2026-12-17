@@ -1,4 +1,4 @@
-import { Cloud, Database, Code, Brain, BookOpen, Layers, Calculator, FileText, Server, Gauge, LayoutGrid } from 'lucide-react';
+import { Cloud, Database, Code, Brain, BookOpen, Layers, Calculator, FileText, Gauge, LayoutGrid } from 'lucide-react';
 import { Stat, SkillCategory, Experience, Certification, Deployment, ReusableAsset } from './types';
 
 export const STATS: Stat[] = [
@@ -29,7 +29,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Amazon Redshift' },
       { name: 'PostgreSQL' },
       { name: 'dbt' },
-      { name: 'Cube (Semantic Layer)' },
     ],
   },
   {
@@ -62,6 +61,22 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 // Field Deployments (FDE-style case studies)
 export const DEPLOYMENTS: Deployment[] = [
+  {
+    period: '2025.10 - 現在',
+    client: '所属SIer 全社（社内導入）',
+    title: '顧客データを外部に出さない閉域AI環境をゼロから構築',
+    status: '稼働中 → 全社展開を検討',
+    problem: '顧客データを扱うため、外部のAIサービスにデータを送れない。一方で、Claude Code のような開発AIを社員が安全かつ低コストで使える環境が必要だった。',
+    built: [
+      'AWS 上に GPU サーバー（EC2）を立て、オープンモデル（Qwen）をセルフホストする推論環境を一人で設計・構築・運用',
+      'アカウント管理を担い、情報システム部門のセキュリティ審査にも自ら回答',
+      'Bedrock 併用時の利用者別の利用上限管理、Entra ID による SSO、Web 検索機能の追加を設計中',
+    ],
+    outcome: [
+      '30名の部門での利用から始め、約100名の全社利用を検討する段階へ',
+    ],
+    tech: ['AWS EC2 (GPU)', 'Qwen', 'Claude Code', 'LiteLLM', 'Amazon Bedrock', 'Entra ID'],
+  },
   {
     period: '2026.04 - 現在',
     client: '大手リース会社 デジタル戦略室',
@@ -107,44 +122,39 @@ export const DEPLOYMENTS: Deployment[] = [
     tech: ['Dify', 'AWS', 'RAG', 'LLM'],
   },
   {
-    period: '2026 -',
-    client: '小売チェーン向け（提案・MVP）',
-    title: 'チャットから自然言語で行うPOS分析',
-    status: 'MVP構築・提案',
-    problem: '現場や本部が、普段使うチャットツール（Lark）から直接POSデータを分析できるようにしたい。',
+    period: '2018.10 - 2025.03',
+    client: '大手事業会社 全社',
+    title: '2万人が使う全社データ基盤（Redshift → Snowflake）',
+    status: '構築・運用 → 移行完遂',
+    problem: '社内に散在するデータを、経営層から現場まで全社員が日常的に使える一つの基盤にまとめたい。',
     built: [
-      'BigQuery 上のPOSデータに Cube をセマンティックレイヤーとして重ね、Lark から自然言語で問い合わせる構成を設計',
-      'スコープをPOS分析に絞った同期構成のMVPを起点に、利用者別のAI利用上限・非同期化・セキュリティ強化・本格分析へと進む段階契約（Phase 1〜5）を設計',
+      'Amazon Redshift で全社DWHを構築し、30名規模のチームを率いて運用',
+      '80億レコード超のデータを Snowflake へ移行し、コンピュート分離で性能とコスト効率を改善',
+      'データスチュワードシップを確立し、全社のデータガバナンスを強化',
     ],
     outcome: [
-      '数百名の同時利用とクラウド非依存を要件とする提案版アーキテクチャを作成',
+      '全社 20,000 名超が利用する基盤として運用を継続',
     ],
-    tech: ['BigQuery', 'Vertex AI', 'Cube', 'Lark', 'GCP'],
+    tech: ['Amazon Redshift', 'Snowflake', 'AWS', 'Python'],
   },
 ];
 
 // Reusable assets built from field work
 export const REUSABLE_ASSETS: ReusableAsset[] = [
   {
-    title: '提案書の自動生成パイプライン',
+    title: '提案書の自動生成',
     icon: FileText,
     desc: 'Claude Code で提案書・見積資料を生成する仕組み。レイアウトJSON → 決定的なPythonレンダラ → デザイントークンの構成で、デザイン上の制約をプロンプトではなくコードで強制し、QAスクリプトで品質を検査する。',
     tech: ['Claude Code', 'Python', 'SVG'],
   },
   {
-    title: '社内LLM推論基盤',
-    icon: Server,
-    desc: '顧客データを扱う前提で、AWS EC2（GPU）上にセルフホストLLM（Qwen）を構築し、Claude Code での利用を想定した推論環境を運用。Bedrock 併用と個人別の利用上限管理、Entra ID による SSO 連携を設計中。',
-    tech: ['AWS EC2', 'Qwen', 'LiteLLM', 'Amazon Bedrock'],
-  },
-  {
-    title: 'Difyフリートの利用量可視化',
+    title: 'Difyの利用量可視化',
     icon: Gauge,
     desc: 'GCP 上で運用する複数の Dify インスタンスについて、PostgreSQL を直接参照してモデル別の利用量を横断で集計するツールを自作。',
     tech: ['Dify', 'GCP', 'PostgreSQL', 'Python'],
   },
   {
-    title: 'AI × データ基盤サービスメニュー',
+    title: 'AI×データ基盤メニュー',
     icon: LayoutGrid,
     desc: 'Claude Code と Dify を部門全体に展開。あわせて Snowflake・dbt・AWS / GCP を組み合わせた提案用サービスメニューの標準化を推進。',
     tech: ['Claude Code', 'Dify', 'Snowflake', 'dbt'],

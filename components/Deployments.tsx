@@ -96,7 +96,7 @@ export const Deployments: React.FC = () => {
             繰り返し発生する作業はツールや標準メニューにして、次の現場で使える形にしています。
           </motion.p>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {REUSABLE_ASSETS.map((a, idx) => (
               <motion.div
                 key={a.title}
