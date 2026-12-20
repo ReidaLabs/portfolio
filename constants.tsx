@@ -1,8 +1,8 @@
 import { Cloud, Database, Code, Brain, BookOpen, Layers, Calculator, FileText, Gauge, LayoutGrid } from 'lucide-react';
-import { Stat, SkillCategory, Experience, Certification, Deployment, ReusableAsset } from './types';
+import { Stat, SkillCategory, Experience, Certification, Deployment, ReusableAsset, OriginStep } from './types';
 
 export const STATS: Stat[] = [
-  { id: 'exp', value: '19年', label: '実務経験', description: '経理・エンジニア・PM' },
+  { id: 'exp', value: '20年+', label: '業務変革の経験', description: '経理・業務集約・データ・AI' },
   { id: 'users', value: '20,000+', label: 'ユーザー数', description: '全社システム利用者' },
   { id: 'data', value: '80億+', label: 'レコード数', description: 'DWH処理規模' },
   { id: 'release', value: '100+', label: 'プロジェクト', description: 'PM/PL遂行実績' },
@@ -56,6 +56,40 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Python' },
       { name: 'Tableau' },
     ],
+  },
+];
+
+// Origin story: FDE-style work since before the title existed
+export const ORIGIN_STEPS: OriginStep[] = [
+  {
+    phase: '業務を集約する',
+    title: '44社統合・2万人規模の業務センター集約',
+    desc: '44社が1つになる統合で、業務部門として業務の集約を担当。その後、従業員2万人規模の企業で業務センターの集約を推進した。',
+    fde: '組織ごとに違う業務を理解し、一つの仕組みにまとめる',
+  },
+  {
+    phase: '現場を自動化する',
+    title: 'RPAという言葉が広まる前からの業務自動化',
+    desc: 'ACCESS で業務アプリを自作。AS400 や Web システムを自動操作するツールを作り、現場の業務を自動化・効率化した。',
+    fde: '現場の業務を、自分で実装して自動化する',
+  },
+  {
+    phase: '業務ルールを形にする',
+    title: '財務・業績・経営企画のシステム',
+    desc: '簿記2級を土台に、財務部門・業績部門・経営企画部門が使うシステムを開発した。',
+    fde: '業務の知識を、システムとデータの形に落とす',
+  },
+  {
+    phase: 'データを開く',
+    title: 'Redshift 基盤と BI によるデータ活用の民主化',
+    desc: '基幹システムの刷新に合わせて Redshift でデータ基盤を構築し、BI ツールで現場が自らデータを使える環境を整えた。',
+    fde: '使われ続ける基盤を、本番で運用する',
+  },
+  {
+    phase: 'AIで変える',
+    title: '生成AIによる業務の自動化',
+    desc: '生成AIでさまざまな業務の自動化を進め、現在は顧客企業への生成AIの本番導入を提案から主導している。',
+    fde: '新しい技術を、顧客の現場で本番まで届ける',
   },
 ];
 

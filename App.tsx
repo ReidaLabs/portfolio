@@ -1,6 +1,7 @@
 import React from 'react';
 import { Background } from './components/Background';
 import { Hero } from './components/Hero';
+import { Origin } from './components/Origin';
 import { Stats } from './components/Stats';
 import { Highlights } from './components/Highlights';
 import { Deployments } from './components/Deployments';
@@ -30,6 +31,7 @@ const App: React.FC = () => {
       
       <main className="relative z-10 flex flex-col gap-0">
         <Hero />
+        <Origin />
         <Stats />
         <Deployments />
         <Highlights />

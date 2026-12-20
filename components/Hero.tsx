@@ -140,11 +140,13 @@ export const Hero: React.FC = () => {
               顧客の現場に入り、AIを本番まで届ける。
             </p>
             <p className="text-slate-700 mb-4">
+              経理業務の出身。約20年、業務の現場に入り込み、課題の発見から実装・定着までを自分の手で担ってきました。<br className="hidden md:block" />
               提案・要件定義から設計・実装、PoC、本番稼働、定着までを一気通貫で担います。<br className="hidden md:block" />
               80億レコード規模のデータ基盤構築力と、経理・財務の実務知見を掛け合わせ、<br className="hidden md:block" />
               <span className="text-gold-700 border-b border-gold-500/30 pb-1 font-medium">PoCで終わらず、業務で使われ続けるデータ × AI活用</span>を実現します。
             </p>
             <p className="text-slate-500 text-sm mt-6 flex items-center justify-center gap-4">
+              <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>経理業務出身</span>
               <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>30名規模PM経験</span>
               <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>提案〜本番を一気通貫</span>
               <span className="flex items-center gap-2"><span className="w-1 h-1 bg-gold-500 rounded-full"></span>Claude Code / AI駆動開発</span>

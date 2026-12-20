@@ -49,3 +49,10 @@ export interface ReusableAsset {
   desc: string;
   tech: string[];
 }
+
+export interface OriginStep {
+  phase: string;
+  title: string;
+  desc: string;
+  fde: string;
+}
